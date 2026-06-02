@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # VibeCoding Portfolio
 
 This repository contains a personal portfolio website built with **React 19**, **Vite 8**, and a lightweight **Express** backend.
@@ -133,3 +134,6 @@ You can configure the server with a `.env` file:
 
 - `dist/` is the generated build folder and may be ignored by version control.
 - If dependencies are removed, reinstall from the repository root with `npm install`.
+=======
+# new-Portfilio-2026
+>>>>>>> 19cfebb88a9b62f65a328e5b7477e4beb4f66865
