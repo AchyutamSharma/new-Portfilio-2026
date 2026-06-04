@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { portfolioData } from '../data';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 const getEmptyProject = () => ({
   id: Date.now().toString(),
   title: '',
@@ -129,7 +131,7 @@ const AdminPanel = ({ isOpen, onClose }) => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/admin/auth', {
+      const response = await fetch(`${API_URL}/api/admin/auth`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
@@ -166,7 +168,7 @@ const AdminPanel = ({ isOpen, onClose }) => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/admin/change-password', {
+      const response = await fetch(`${API_URL}/api/admin/change-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ oldPassword, newPassword }),
@@ -194,7 +196,7 @@ const AdminPanel = ({ isOpen, onClose }) => {
     const deletedIds = loadDeletedMessageIds();
 
     try {
-      const response = await fetch('/api/admin/messages');
+      const response = await fetch(`${API_URL}/api/admin/messages`);
       const data = await response.json();
       if (response.ok && data.success) {
         const messagesFromServer = (data.messages || []).filter(
@@ -229,7 +231,7 @@ const AdminPanel = ({ isOpen, onClose }) => {
     };
 
     try {
-      const response = await fetch(`/api/admin/messages/${encodeURIComponent(messageId)}`, {
+      const response = await fetch(`${API_URL}/api/admin/messages/${encodeURIComponent(messageId)}`, {
         method: 'DELETE',
       });
       const data = await response.json();
