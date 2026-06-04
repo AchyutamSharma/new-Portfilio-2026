@@ -1,35 +1,36 @@
-<<<<<<< HEAD
-# VibeCoding Portfolio
+# Portfolio
 
-This repository contains a personal portfolio website built with **React 19**, **Vite 8**, and a lightweight **Express** backend.
+A modern full-stack developer portfolio built with **React 19**, **Vite 8**, and an **Express** backend.
 
 ## Overview
 
-- **Frontend:** React application in `src/` (frontend)
-- **Build tooling:** Vite
-- **Backend:** Express server in `backend/server.js`
-- **Data source:** Editable profile and portfolio content in `frontend/src/data.js`
-- **UI:** Responsive portfolio sections, contact form, admin panel, and chatbot widget
+This repository includes:
+
+- `frontend/` — React application with portfolio pages, contact form, admin panel, and chatbot widget
+- `backend/` — Express API server for contact submissions and admin tools
+- `frontend/src/data.js` — central portfolio data source for profile, projects, skills, and education
 
 ## Tech Stack
 
 - React 19
 - Vite 8
 - Express 4
-- CSS utilities in `src/styles.css`
+- ES Modules (`type: module`)
+- CSS styles in `frontend/src/styles.css`
 
 ## Project Structure
 
 ```
 frontend/
-│
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
 ├── src/
 │   ├── App.jsx
 │   ├── data.js
 │   ├── index.css
 │   ├── main.jsx
 │   ├── styles.css
-│   │
 │   └── components/
 │       ├── About.jsx
 │       ├── AdminPanel.jsx
@@ -42,26 +43,21 @@ frontend/
 │       ├── Hero.jsx
 │       ├── Projects.jsx
 │       └── Skills.jsx
-│
-├── public/
-│   ├── favicon.svg
-│   └── icons.svg
-│
 ├── index.html
 ├── package.json
 ├── package-lock.json
 └── vite.config.js
 backend/
-│
 ├── server.js
 ├── package.json
-├── package-lock.json
-└── .env
+└── package-lock.json
 ```
 
 ## Getting Started
 
-Install frontend and backend dependencies separately, then start each service in its folder:
+Install dependencies and run the frontend and backend separately.
+
+### Frontend
 
 ```bash
 cd frontend
@@ -69,7 +65,7 @@ npm install
 npm run dev
 ```
 
-In a second terminal:
+### Backend
 
 ```bash
 cd backend
@@ -77,7 +73,7 @@ npm install
 npm start
 ```
 
-Then open:
+Then open the portfolio at:
 
 ```text
 http://localhost:5173
@@ -85,55 +81,59 @@ http://localhost:5173
 
 ## Production Build
 
-Build the frontend and run the backend server separately:
+Build the frontend and then run the backend server.
 
 ```bash
 cd frontend
 npm run build
 ```
 
-In another terminal:
+Then start the backend:
 
 ```bash
 cd backend
 npm start
 ```
 
-The Express server runs on port `5000` by default, and Vite proxies `/api` requests to it during development.
+The backend listens on port `5000` by default.
 
-## Customize Portfolio Content
+## API Endpoints
 
-Edit `frontend/src/data.js` to update the website content:
+The backend exposes the following API routes:
 
-- `profile` — name, title, contact links, bio, location
-- `projects` — featured project cards and links
-- `skills` — skill list and proficiency values
-- `education` — academic timeline entries
-
-## Backend API
-
-`backend/server.js` provides the contact and admin endpoints:
-
-- `POST /api/contact` — receive contact submissions
-- `POST /api/admin/auth` — authenticate admin access
+- `POST /api/contact` — submit a contact message
+- `POST /api/admin/auth` — verify admin credentials
 - `POST /api/admin/change-password` — update admin password
-- `GET /api/admin/messages` — list submitted messages
-- `DELETE /api/admin/messages/:id` — delete a message
+- `GET /api/admin/messages` — list saved contact messages
+- `DELETE /api/admin/messages/:id` — remove a saved message
 
-> Default admin password is `AKS` unless overridden with `ADMIN_PASSWORD` in `.env`.
+## Configuration
 
-## Environment Variables
+Create a `.env` file in `backend/` to override defaults.
 
-You can configure the server with a `.env` file:
+Supported variables:
 
-- `PORT` — server port (defaults to `5000`)
-- `ADMIN_PASSWORD` — custom admin password
+- `PORT` — backend server port (default: `5000`)
+- `ADMIN_PASSWORD` — admin password in .env file
 - `GEMINI_API_KEY` — optional AI/chat integration key (commented in `server.js`)
 
-## Notes
+## Customize Content
 
-- `dist/` is the generated build folder and may be ignored by version control.
-- If dependencies are removed, reinstall from the repository root with `npm install`.
-=======
-# new-Portfilio-2026
->>>>>>> 19cfebb88a9b62f65a328e5b7477e4beb4f66865
+Update `frontend/src/data.js` to change displayed portfolio content.
+
+- `profile` — name, title, bio, contact links, location
+- `projects` — project cards, descriptions, links, tags
+- `skills` — skill categories and proficiency values
+- `education` — timeline entries and credentials
+
+## Notes for Developers
+
+- Frontend is built with Vite and React 19.
+- Backend uses Express and is configured for CORS from the frontend origin.
+- The contact form data is stored in memory while the server is running.
+- The admin panel uses a simple password-based auth flow.
+
+## License
+
+This repository is available under the terms of the license in `LICENSE`.
+
